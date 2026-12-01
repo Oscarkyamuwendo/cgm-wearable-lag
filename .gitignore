@@ -1,0 +1,24 @@
+# PhysioCGM data have their own licence and must not be uploaded
+data/
+*_pipeline_table.csv
+*_table.csv
+*_grid.csv
+*.pkl
+*_raw/
+*_raw_subset/
+*_processed/
+*_offset_test/
+cgm.csv
+ACC.csv
+BVP.csv
+EDA.csv
+HR.csv
+IBI.csv
+TEMP.csv
+info.txt
+
+# System and Python files
+.DS_Store
+__pycache__/
+*.pyc
+.venv/

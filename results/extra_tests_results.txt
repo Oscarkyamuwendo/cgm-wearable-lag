@@ -1,0 +1,37 @@
+A. Mean held-out correlation against zero (10 participants, df = 9)
+  condition    mean  ci_low  ci_high       t     p_t  p_wilcoxon  p_t_holm  p_wilcoxon_holm
+0  personal  0.0292  0.0110   0.0475  3.6242  0.0055      0.0195    0.0166           0.0586
+1    common  0.0114 -0.0021   0.0248  1.9078  0.0888      0.1602    0.1074           0.1602
+2      none  0.0220 -0.0004   0.0445  2.2182  0.0537      0.0645    0.1074           0.1289
+
+B. Tests across the three conditions
+                                             test  statistic           df       p
+0                 Friedman, participants (n = 10)     1.8000            2  0.4066
+1  Friedman, 20 pairs as blocks (not independent)     6.1000            2  0.0474
+2               RM ANOVA, condition, participants     1.4982        2, 18  0.2501
+3         RM ANOVA, condition, Greenhouse-Geisser     1.4982  1.53, 13.79  0.2537
+4                          RM ANOVA 2 x 3, signal     0.9064         1, 9  0.3659
+5                       RM ANOVA 2 x 3, condition     1.4982        2, 18  0.2501
+6              RM ANOVA 2 x 3, signal x condition     3.4104        2, 18  0.0555
+
+C. Pairwise tests (10 participants, df = 9, exact sign flip over 1,024 patterns)
+              comparison  mean_diff       t     p_t  p_wilcoxon  p_signflip  p_t_holm  p_wilcoxon_holm
+0    personal minus none     0.0072  0.5733  0.5805      0.4922      0.5684    0.6742           0.8633
+1      common minus none    -0.0107 -1.0140  0.3371      0.4316      0.3301    0.6742           0.8633
+2  personal minus common     0.0179  2.4091  0.0393      0.0488      0.0410    0.1179           0.1465
+
+D. Counts of higher values: chi-square (df = 1) and exact binomial test
+          comparison  participants_higher_of_10  chi2  p_chi2  p_exact  pairs_higher_of_20  chi2_pairs  p_chi2_pairs  p_exact_pairs
+0    personal > none                          6   0.4  0.5271   0.7539                  10         0.0        1.0000         1.0000
+1      common > none                          4   0.4  0.5271   0.7539                   6         3.2        0.0736         0.1153
+2  personal > common                          7   1.6  0.2059   0.3438                  15         5.0        0.0253         0.0414
+
+E. Correlation between conditions (participants n = 10, pairs n = 20)
+           comparison  r_participants     p_r  rho_participants   p_rho  r_pairs  p_r_pairs  slope_pairs  intercept_pairs
+0    personal vs none          0.0348  0.9239            0.1636  0.6515   0.0088     0.9706       0.0086           0.0290
+1      common vs none          0.1991  0.5813           -0.2121  0.5563   0.2402     0.3077       0.1634           0.0078
+2  personal vs common          0.4739  0.1665            0.5030  0.1383   0.5984     0.0053       0.8551           0.0195
+
+Kendall W 0.090
+GG epsilon 0.766
+Mean ranks {'personal': np.float64(1.7), 'common': np.float64(2.3), 'none': np.float64(2.0)}
